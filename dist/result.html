@@ -19,26 +19,29 @@
     </header>
     <section class="face-preview" id="face-preview" aria-label="Face Express" hidden>
       <img class="preview-logo" src="./face-express.jpg" alt="Face Express" width="259" height="440">
-      <div lang="zh-Hans">
-        <p class="face-eligibility">您可以使用 <span class="face-channel"><strong>Face Express</strong> 通道</span></p>
-        <p class="face-benefit">无需护照和登机牌</p>
+      <div data-face-copy aria-live="polite" aria-atomic="true">
+        <p class="face-eligibility"><span data-face-before></span><strong class="face-channel" lang="en">Face Express</strong><span data-face-after></span></p>
+        <p class="face-benefit" data-face-benefit></p>
       </div>
     </section>
     <div class="result-actions">
-      <button class="primary result-action" id="show-passenger" type="button" hidden>Face Express</button>
+      <div class="face-actions" id="face-actions" hidden>
+        <button class="primary result-action" id="show-passenger" type="button">Face Express</button>
+        <select class="secondary face-language" id="face-language" aria-label="Face Express language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-Hans" lang="zh-Hans">中文</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </div>
       <button class="secondary result-action" id="result-next" type="button">Next</button>
     </div>
   </main>
   <main class="passenger-screen" id="passenger-screen" aria-labelledby="passenger-title" hidden>
     <section class="passenger-board">
       <img class="passenger-logo" src="./face-express.jpg" alt="Face Express" width="259" height="440">
-      <div class="passenger-message" lang="zh-Hans">
-        <h1 id="passenger-title" tabindex="-1">
-          <span>您可以使用</span>
-          <strong lang="en">Face Express</strong>
-          <span>通道</span>
-        </h1>
-        <p>无需护照和登机牌</p>
+      <div class="passenger-message" data-face-copy>
+        <h1 id="passenger-title" tabindex="-1"><span data-face-before></span><strong class="face-channel" lang="en">Face Express</strong><span data-face-after></span></h1>
+        <p data-face-benefit></p>
       </div>
     </section>
     <button class="secondary" id="back-to-result" type="button">Back</button>

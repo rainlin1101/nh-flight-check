@@ -313,6 +313,15 @@ body[data-match="false"] {
 .face-eligibility strong { color: #171a61; font-weight: 650; }
 .face-benefit { margin-top: 5px; font-size: clamp(16px, 3vw, 21px); color: var(--muted); font-weight: 500; }
 .result-actions { width: 100%; }
+.face-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.face-actions .face-language {
+  width: 110px; padding-inline: 12px; color-scheme: dark;
+  border-color: var(--result-line); background: var(--result-tile); color: var(--status);
+  font-size: 16px; font-weight: 600; cursor: pointer;
+}
+[data-face-copy]:lang(ja), .face-language {
+  font-family: "Nunito", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", system-ui, sans-serif;
+}
 .result-screen :focus-visible:not(.result-title) { outline-color: var(--status); }
 .result-screen .result-action {
   background: var(--result-button); border-color: transparent; color: var(--result-button-ink);
@@ -338,7 +347,6 @@ body[data-passenger] { --page: #f3f3f1; }
 .passenger-message h1 {
   font-size: clamp(29px, 6.3vw, 61px); line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere;
 }
-.passenger-message h1 > * { display: block; }
 .passenger-message h1 strong { color: #171a61; font-weight: 650; }
 .passenger-message p {
   margin: 15px 0 0; padding-top: 13px; border-top: 1px solid var(--line);

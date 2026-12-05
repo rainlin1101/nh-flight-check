@@ -10,6 +10,20 @@ const pages = {
 const page = document.body.dataset.page;
 const digitsOnly = /^[0-9]+$/;
 const maxDigits = 3;
+const faceCopy = {
+  en: {
+    before: 'You can use the ', after: ' lane',
+    benefit: 'No passport or boarding pass required'
+  },
+  'zh-Hans': {
+    before: '您可以使用 ', after: ' 通道',
+    benefit: '无需护照和登机牌'
+  },
+  ja: {
+    before: '', after: ' レーンをご利用いただけます',
+    benefit: 'パスポートと搭乗券の提示は不要です'
+  }
+};
 
 function go(destination) {
   window.location.replace(pages[destination]);
@@ -235,9 +249,24 @@ function initResult(session) {
   });
 
   if (!matched) return;
+  const faceLanguage = document.getElementById('face-language');
+  const faceMessages = document.querySelectorAll('[data-face-copy]');
+  const updateFaceCopy = () => {
+    const language = faceLanguage.value;
+    const { before, after, benefit } = faceCopy[language];
+    for (const message of faceMessages) {
+      message.lang = language;
+      message.querySelector('[data-face-before]').textContent = before;
+      message.querySelector('[data-face-after]').textContent = after;
+      message.querySelector('[data-face-benefit]').textContent = benefit;
+    }
+  };
+  faceLanguage.value = 'en';
+  updateFaceCopy();
+  faceLanguage.addEventListener('change', updateFaceCopy);
   document.getElementById('face-preview').hidden = false;
+  document.getElementById('face-actions').hidden = false;
   const showPassenger = document.getElementById('show-passenger');
-  showPassenger.hidden = false;
 
   showPassenger.addEventListener('click', () => {
     resultScreen.hidden = true;
