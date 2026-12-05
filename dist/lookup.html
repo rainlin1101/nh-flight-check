@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Pre check · SEC check</title>
+  <link rel="preload" href="./assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="lookup">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Pre check</div>
+    <div class="top-actions">
+      <span class="flight-tag" data-flight></span>
+      <button type="button" class="reset" data-reset title="Clear flight and saved numbers">Clear</button>
+      <form class="lock-form" action="/lock" method="post">
+        <button class="lock-control" type="submit" aria-label="Lock Pre check" title="Lock"></button>
+      </form>
+    </div>
+  </header>
+  <main class="screen" aria-labelledby="screen-title">
+    <form id="number-form" aria-labelledby="screen-title">
+      <div class="stage-tile">
+        <div class="screen-heading">
+          <h1 id="screen-title">SEC check</h1>
+          <span class="check-emblem" aria-hidden="true"></span>
+        </div>
+        <div data-number-pad></div>
+      </div>
+      <div class="input-panel">
+        <div class="keypad" data-keypad role="group" aria-label="Numeric keypad"></div>
+        <div class="form-actions">
+          <button type="submit" class="primary" disabled>Check</button>
+          <p class="storage-error" id="storage-error" role="alert" hidden>Enable browser storage.</p>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

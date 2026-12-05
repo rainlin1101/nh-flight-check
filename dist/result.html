@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>Pre check · Result</title>
+  <link rel="preload" href="./assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="result">
+  <main class="result-screen" id="result-screen" aria-labelledby="result-title" hidden>
+    <header class="result-heading">
+      <p class="result-flight" data-flight></p>
+      <span class="result-symbol" aria-hidden="true"></span>
+      <h1 class="result-title" id="result-title" tabindex="-1"></h1>
+      <p class="result-code" id="result-code"></p>
+    </header>
+    <section class="face-preview" id="face-preview" aria-label="Face Express" hidden>
+      <img class="preview-logo" src="./face-express.jpg" alt="Face Express" width="259" height="440">
+      <div lang="zh-Hans">
+        <p class="face-eligibility">您可以使用 <span class="face-channel"><strong>Face Express</strong> 通道</span></p>
+        <p class="face-benefit">无需护照和登机牌</p>
+      </div>
+    </section>
+    <div class="result-actions">
+      <button class="primary result-action" id="show-passenger" type="button" hidden>Face Express</button>
+      <button class="secondary result-action" id="result-next" type="button">Next</button>
+    </div>
+  </main>
+  <main class="passenger-screen" id="passenger-screen" aria-labelledby="passenger-title" hidden>
+    <section class="passenger-board">
+      <img class="passenger-logo" src="./face-express.jpg" alt="Face Express" width="259" height="440">
+      <div class="passenger-message" lang="zh-Hans">
+        <h1 id="passenger-title" tabindex="-1">
+          <span>您可以使用</span>
+          <strong lang="en">Face Express</strong>
+          <span>通道</span>
+        </h1>
+        <p>无需护照和登机牌</p>
+      </div>
+    </section>
+    <button class="secondary" id="back-to-result" type="button">Back</button>
+  </main>
+</body>
+</html>

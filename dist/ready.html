@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>Pre check · Ready</title>
+  <link rel="preload" href="./assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="ready">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Pre check</div>
+    <div class="top-actions">
+      <button type="button" class="reset" data-reset title="Clear flight and saved numbers">Clear</button>
+      <form class="lock-form" action="/lock" method="post">
+        <button class="lock-control" type="submit" aria-label="Lock Pre check" title="Lock"></button>
+      </form>
+    </div>
+  </header>
+  <main class="ready-screen" aria-labelledby="screen-title">
+    <h1 id="screen-title">Ready to check</h1>
+    <dl class="ready-summary">
+      <div><dt>Flight</dt><dd data-flight></dd></div>
+      <div><dt>SEC saved</dt><dd id="ready-count"></dd></div>
+    </dl>
+    <button type="button" class="primary" id="start-check">Start check</button>
+    <p class="storage-error" id="storage-error" role="alert" hidden>Enable browser storage.</p>
+  </main>
+</body>
+</html>

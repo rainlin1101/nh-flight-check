@@ -1,0 +1,17 @@
+{
+  "name": "nh-flight-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "postinstall": "npm run build",
+    "start": "node scripts/start-local.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}
